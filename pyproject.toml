@@ -1,0 +1,29 @@
+# The single source of truth for dependencies and project config.
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swaglabs-automation-framework"
+version = "0.1"
+description = "Playwright automation tests for Swag Labs"
+authors = [
+    { name= "Hoa Mai" }
+]
+dependencies = [
+    "playwright>=1.40.0",
+    "pytest>=7.0.0",
+    "pytest-playwright",
+    "pytest-html"
+]
+
+[tool.pytest.ini_options]
+addopts = "-v --headed --slowmo 1000 --html=reports/report.html --self-contained-html"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
